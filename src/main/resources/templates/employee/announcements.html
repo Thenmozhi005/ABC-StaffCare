@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Announcements | ABC StaffCare</title>
+    <link rel="stylesheet" th:href="@{/css/staffcare.css}">
+</head>
+<body class="portal-page">
+<div class="portal-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar(${activePage}, ${profile})}"></div>
+    <main class="main-content">
+        <div th:replace="~{fragments/page-header :: header('Announcements', 'Important updates from across the hospital.', ${profile})}"></div>
+        <section class="section-block announcements-page">
+            <div class="section-heading">
+                <div><p class="eyebrow">HOSPITAL UPDATES</p><h2>Current announcements</h2></div>
+                <span class="count-label" th:text="${#lists.size(announcements)} + ' updates'">0 updates</span>
+            </div>
+            <div class="announcement-list" th:if="${!#lists.isEmpty(announcements)}">
+                <article class="announcement-row announcement-large" th:each="announcement : ${announcements}">
+                    <span class="announcement-marker"></span>
+                    <div class="announcement-content">
+                        <div class="announcement-meta">
+                            <span class="announcement-tag">HOSPITAL UPDATE</span>
+                            <time th:if="${announcement.publishedAt() != null}"
+                                  th:text="${#temporals.format(announcement.publishedAt(), 'dd MMMM yyyy')}">Date</time>
+                        </div>
+                        <h3 th:text="${announcement.title()}">Announcement title</h3>
+                        <p th:text="${announcement.description()}">Announcement details.</p>
+                    </div>
+                </article>
+            </div>
+            <div class="empty-state" th:if="${#lists.isEmpty(announcements)}">
+                <span class="empty-icon">—</span>
+                <h3>No announcements right now</h3>
+                <p>Active hospital updates will appear here when published.</p>
+            </div>
+        </section>
+        <footer class="page-footer">ABC StaffCare <span>·</span> Internal employee portal</footer>
+    </main>
+</div>
+</body>
+</html>

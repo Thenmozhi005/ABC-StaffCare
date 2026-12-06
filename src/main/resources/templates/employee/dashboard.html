@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Overview | ABC StaffCare</title>
+    <link rel="stylesheet" th:href="@{/css/staffcare.css}">
+</head>
+<body class="portal-page">
+<div class="portal-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar(${activePage}, ${profile})}"></div>
+    <main class="main-content">
+        <div th:replace="~{fragments/page-header :: header('Good to see you', 'Your employee information and hospital updates, all in one place.', ${profile})}"></div>
+        <section class="welcome-band">
+            <div>
+                <p class="eyebrow eyebrow-light">ABC MULTISPECIALITY HOSPITAL</p>
+                <h2>Welcome, <span th:text="${profile.fullName()}">Employee</span></h2>
+                <p>Here is your StaffCare overview for today.</p>
+            </div>
+            <div class="welcome-mark" aria-hidden="true">ABC</div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-heading">
+                <div><p class="eyebrow">YOUR DETAILS</p><h2>Employee snapshot</h2></div>
+                <a class="text-link" th:href="@{/employee/profile}">View full profile <span>→</span></a>
+            </div>
+            <div class="detail-grid">
+                <article class="detail-card">
+                    <span class="detail-label">Employee ID</span>
+                    <strong th:text="${profile.employeeNumber()}">—</strong>
+                    <span class="detail-note">Your staff identifier</span>
+                </article>
+                <article class="detail-card">
+                    <span class="detail-label">Designation</span>
+                    <strong th:text="${profile.designation()}">—</strong>
+                    <span class="detail-note">Current position</span>
+                </article>
+                <article class="detail-card">
+                    <span class="detail-label">Department</span>
+                    <strong th:text="${profile.departmentName()}">—</strong>
+                    <span class="detail-note">Hospital team</span>
+                </article>
+                <article class="detail-card">
+                    <span class="detail-label">Work email</span>
+                    <strong class="email-value" th:text="${profile.email()}">—</strong>
+                    <span class="detail-note">Registered account</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-heading">
+                <div><p class="eyebrow">HOSPITAL UPDATES</p><h2>Latest announcements</h2></div>
+                <a class="text-link" th:href="@{/employee/announcements}">All announcements <span>→</span></a>
+            </div>
+            <div class="announcement-list" th:if="${!#lists.isEmpty(announcements)}">
+                <article class="announcement-row" th:each="announcement : ${announcements}">
+                    <span class="announcement-marker"></span>
+                    <div class="announcement-content">
+                        <h3 th:text="${announcement.title()}">Announcement title</h3>
+                        <p th:text="${announcement.description()}">Announcement details.</p>
+                    </div>
+                    <time class="announcement-date"
+                          th:if="${announcement.publishedAt() != null}"
+                          th:text="${#temporals.format(announcement.publishedAt(), 'dd MMM yyyy')}">Date</time>
+                </article>
+            </div>
+            <div class="empty-state" th:if="${#lists.isEmpty(announcements)}">
+                <span class="empty-icon">—</span>
+                <h3>No announcements right now</h3>
+                <p>Active hospital updates will appear here.</p>
+            </div>
+        </section>
+
+        <section class="assistant-promo">
+            <div class="promo-symbol">?</div>
+            <div><p class="eyebrow">NEED POLICY GUIDANCE?</p><h2>Ask the StaffCare policy assistant</h2>
+                <p>Get answers grounded in available hospital documents, with source references.</p></div>
+            <a class="button button-primary" th:href="@{/employee/assistant}">Open assistant <span>→</span></a>
+        </section>
+        <footer class="page-footer">ABC StaffCare <span>·</span> Internal employee portal</footer>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Access unavailable | ABC StaffCare</title>
+    <link rel="stylesheet" th:href="@{/css/staffcare.css}">
+</head>
+<body class="simple-page">
+<main class="simple-card">
+    <div class="brand brand-dark">
+        <span class="brand-mark">A</span>
+        <span>ABC <strong>StaffCare</strong></span>
+    </div>
+    <p class="eyebrow">ACCESS RESTRICTED</p>
+    <h1>This area is not available to your account.</h1>
+    <p class="muted">Your account does not have permission to access the employee portal.</p>
+    <form th:action="@{/logout}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <button class="button button-secondary" type="submit">Sign out</button>
+    </form>
+</main>
+</body>
+</html>

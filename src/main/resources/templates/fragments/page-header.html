@@ -1,0 +1,19 @@
+<header class="page-header" th:fragment="header(title, subtitle, profile)">
+    <div class="mobile-brand">
+        <a class="brand brand-dark" th:href="@{/employee/dashboard}">
+            <span class="brand-mark">A</span><span>ABC <strong>StaffCare</strong></span>
+        </a>
+    </div>
+    <div class="header-copy">
+        <p class="eyebrow">EMPLOYEE WORKSPACE</p>
+        <h1 th:text="${title}">Overview</h1>
+        <p class="muted" th:text="${subtitle}">Your hospital workspace.</p>
+    </div>
+    <div class="header-identity">
+        <span class="status-dot"></span>
+        <span>
+            <strong th:text="${profile.fullName()}">Employee</strong>
+            <small th:text="${profile.designation()}">Staff</small>
+        </span>
+    </div>
+</header>

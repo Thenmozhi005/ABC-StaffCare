@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My profile | ABC StaffCare</title>
+    <link rel="stylesheet" th:href="@{/css/staffcare.css}">
+</head>
+<body class="portal-page">
+<div class="portal-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar(${activePage}, ${profile})}"></div>
+    <main class="main-content">
+        <div th:replace="~{fragments/page-header :: header('My profile', 'Your employee details on file with ABC Multispeciality Hospital.', ${profile})}"></div>
+        <section class="profile-panel">
+            <div class="profile-intro">
+                <span class="profile-avatar" th:text="${#strings.substring(profile.fullName(), 0, 1)}">E</span>
+                <div>
+                    <p class="eyebrow">EMPLOYEE PROFILE</p>
+                    <h2 th:text="${profile.fullName()}">Employee name</h2>
+                    <p class="muted" th:text="${profile.designation()}">Designation</p>
+                </div>
+                <span class="account-badge"><span></span> Active account</span>
+            </div>
+            <div class="profile-fields">
+                <div><span>Employee ID</span><strong th:text="${profile.employeeNumber()}">—</strong></div>
+                <div><span>Work email</span><strong th:text="${profile.email()}">—</strong></div>
+                <div><span>Phone number</span><strong th:text="${profile.phoneNumber() ?: 'Not provided'}">—</strong></div>
+                <div><span>Department</span><strong th:text="${profile.departmentName()}">—</strong></div>
+                <div><span>Designation</span><strong th:text="${profile.designation()}">—</strong></div>
+            </div>
+            <p class="profile-footnote">For corrections to your information, please contact your hospital administrator.</p>
+        </section>
+        <footer class="page-footer">ABC StaffCare <span>·</span> Internal employee portal</footer>
+    </main>
+</div>
+</body>
+</html>

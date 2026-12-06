@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <title>Policy assistant | ABC StaffCare</title>
+    <link rel="stylesheet" th:href="@{/css/staffcare.css}">
+    <script th:src="@{/js/assistant.js}" defer></script>
+</head>
+<body class="portal-page">
+<div class="portal-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar(${activePage}, ${profile})}"></div>
+    <main class="main-content">
+        <div th:replace="~{fragments/page-header :: header('Policy assistant', 'Ask a question about hospital policies and procedures.', ${profile})}"></div>
+        <section class="chat-layout">
+            <div class="chat-context">
+                <p class="eyebrow">DOCUMENT-BASED GUIDANCE</p>
+                <h2>Clear answers, grounded in hospital documents.</h2>
+                <p>The assistant searches available hospital documents and shows source references for its response. If the information is not there, it will say so.</p>
+                <div class="chat-caution"><span>i</span><p>For urgent or safety-critical guidance, follow your department's established escalation process.</p></div>
+            </div>
+            <div class="chat-panel">
+                <div class="chat-panel-head">
+                    <span class="assistant-avatar">A</span>
+                    <span><strong>StaffCare Policy Assistant</strong><small>Answers from available hospital documents</small></span>
+                    <span class="online-label"><i></i> Ready</span>
+                </div>
+                <div class="chat-messages" id="chat-messages" aria-live="polite">
+                    <article class="chat-message assistant-message">
+                        <span class="message-avatar">A</span>
+                        <div class="message-body">
+                            <p>Hello. Ask me a question about hospital policies or procedures. I’ll use the available documents and include source references when available.</p>
+                        </div>
+                    </article>
+                </div>
+                <div class="chat-error" id="chat-error" role="alert" hidden></div>
+                <form class="chat-form" id="chat-form">
+                    <label class="visually-hidden" for="chat-question">Your policy question</label>
+                    <textarea id="chat-question" name="question" rows="1" maxlength="1500"
+                              placeholder="Ask a policy-related question..." required></textarea>
+                    <button class="send-button" id="chat-send" type="submit" aria-label="Send question">
+                        <span>Send</span><b aria-hidden="true">→</b>
+                    </button>
+                </form>
+                <p class="chat-disclaimer">Responses are generated from retrieved document content and may require confirmation with your department.</p>
+            </div>
+        </section>
+        <footer class="page-footer">ABC StaffCare <span>·</span> Internal employee portal</footer>
+    </main>
+</div>
+</body>
+</html>
